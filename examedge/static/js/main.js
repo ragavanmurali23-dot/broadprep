@@ -1,0 +1,1 @@
+console.log("ExamEdge system initialized successfully.");

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold mb-4">Board Level Mock Tests</h2>
+<div class="row">
+    {% for q in quizzes %}
+    <div class="col-md-4 mb-3">
+        <div class="card p-3">
+            <h5>{{ q.title }}</h5>
+            <p class="text-muted">Module: {{ q.module.title }}</p>
+            <a href="{{ url_for('quiz.take_quiz', quiz_id=q.id) }}" class="btn btn-primary">Start Timed Test</a>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No full-length mock tests available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

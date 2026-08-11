@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold mb-4">Admin Management Control Center</h2>
+
+<div class="row">
+    <!-- Form 1: Add Subject -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5 class="fw-bold">1. Add Subject</h5>
+            <form action="{{ url_for('admin.admin_dashboard') }}" method="POST">
+                <input type="hidden" name="action" value="add_subject">
+                <div class="mb-2">
+                    <input type="text" name="name" class="form-control" placeholder="Subject Name" required>
+                </div>
+                <div class="mb-2">
+                    <select name="class_level" class="form-select" required>
+                        <option value="10">Class 10</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <textarea name="description" class="form-control" placeholder="Subject Description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add Subject</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Form 2: Add Module -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5 class="fw-bold">2. Add Module</h5>
+            <form action="{{ url_for('admin.admin_dashboard') }}" method="POST">
+                <input type="hidden" name="action" value="add_module">
+                <div class="mb-2">
+                    <select name="subject_id" class="form-select" required>
+                        {% for s in subjects %}
+                        <option value="{{ s.id }}">Class {{ s.class_level }} - {{ s.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <input type="text" name="title" class="form-control" placeholder="Module Title" required>
+                </div>
+                <div class="mb-2">
+                    <textarea name="lesson_notes" class="form-control" placeholder="Lesson Notes" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Add Module</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Form 3: Add Quiz -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5 class="fw-bold">3. Create Quiz/Mock Test</h5>
+            <form action="{{ url_for('admin.admin_dashboard') }}" method="POST">
+                <input type="hidden" name="action" value="add_quiz">
+                <div class="mb-2">
+                    <select name="module_id" class="form-select" required>
+                        {% for m in modules %}
+                        <option value="{{ m.id }}">{{ m.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <input type="text" name="title" class="form-control" placeholder="Quiz Title" required>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="is_mocktest" id="is_mock">
+                    <label class="form-check-label" for="is_mock">Mark as Full Mock Test</label>
+                </div>
+                <button type="submit" class="btn btn-warning w-100">Create Quiz</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Form 4: Add Question -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5 class="fw-bold">4. Add Question</h5>
+            <form action="{{ url_for('admin.admin_dashboard') }}" method="POST">
+                <input type="hidden" name="action" value="add_question">
+                <div class="mb-2">
+                    <select name="quiz_id" class="form-select" required>
+                        {% for q in quizzes %}
+                        <option value="{{ q.id }}">{{ q.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <input type="text" name="question_text" class="form-control" placeholder="Question Text" required>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><input type="text" name="option_a" class="form-control" placeholder="Option A" required></div>
+                    <div class="col-6"><input type="text" name="option_b" class="form-control" placeholder="Option B" required></div>
+                    <div class="col-6"><input type="text" name="option_c" class="form-control" placeholder="Option C" required></div>
+                    <div class="col-6"><input type="text" name="option_d" class="form-control" placeholder="Option D" required></div>
+                </div>
+                <div class="mb-2">
+                    <select name="correct_option" class="form-select" required>
+                        <option value="A">Correct: Option A</option>
+                        <option value="B">Correct: Option B</option>
+                        <option value="C">Correct: Option C</option>
+                        <option value="D">Correct: Option D</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <input type="text" name="explanation" class="form-control" placeholder="Explanation" required>
+                </div>
+                <button type="submit" class="btn btn-danger w-100">Add Question</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

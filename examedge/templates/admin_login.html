@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 p-4 rounded-3">
+            <h3 class="fw-bold mb-3 text-center text-danger">Admin Portal Login</h3>
+            
+            <form action="{{ url_for('admin.admin_login') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Admin Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="admin@examedge.com" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                    <!-- Forgot Admin Password Link -->
+                    <div class="text-end mt-1">
+                        <a href="{{ url_for('auth.forgot_password') }}" class="small text-danger text-decoration-none">Forgot Admin Password?</a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-danger w-100 py-2">Admin Login</button>
+            </form>
+
+            <hr class="my-4">
+
+            <!-- Admin Register Option & Student Login Link -->
+            <div class="text-center small">
+                <p class="mb-2">Need an Admin Account? <a href="{{ url_for('auth.register') }}" class="fw-bold text-danger text-decoration-none">Register as Student</a> then convert via Database.</p>
+                <a href="{{ url_for('auth.login') }}" class="text-muted text-decoration-none">← Back to Student Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

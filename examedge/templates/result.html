@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+    <h2 class="fw-bold border-bottom pb-2">Quiz Evaluation</h2>
+    <div class="alert alert-success d-flex justify-content-between align-items-center my-3">
+        <h4>Score: {{ result.score }} / {{ result.total_questions }} ({{ result.percentage }}%)</h4>
+        <a href="{{ url_for('student.dashboard') }}" class="btn btn-dark">Return to Dashboard</a>
+    </div>
+
+    <div class="card p-3 border-warning bg-light mb-4">
+        <h5 class="fw-bold text-warning-emphasis">Revision Recommendation</h5>
+        <p class="mb-0">{{ result.recommendation }}</p>
+    </div>
+
+    <h5>Detailed Breakdown</h5>
+    {% for item in breakdown %}
+    <div class="card p-3 mb-2 border-{% if item.is_correct %}success{% else %}danger{% endif %}">
+        <h6><strong>{{ item.question }}</strong></h6>
+        <p class="mb-1">Your Selected Option: <span class="badge bg-{% if item.is_correct %}success{% else %}danger{% endif %}">{{ item.user_ans }}</span></p>
+        {% if not item.is_correct %}
+        <p class="mb-1">Correct Option: <span class="badge bg-success">{{ item.correct }}</span></p>
+        {% endif %}
+        <small class="text-muted"><strong>Explanation:</strong> {{ item.explanation }}</small>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

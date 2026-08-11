@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="fw-bold mb-3">Manage Profile</h3>
+            <form action="{{ url_for('student.profile') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="full_name" class="form-control" value="{{ current_user.full_name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Class Level</label>
+                    <select name="class_level" class="form-select">
+                        <option value="10" {% if current_user.class_level == 10 %}selected{% endif %}>Class 10</option>
+                        <option value="12" {% if current_user.class_level == 12 %}selected{% endif %}>Class 12</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">New Password (leave blank to keep current)</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

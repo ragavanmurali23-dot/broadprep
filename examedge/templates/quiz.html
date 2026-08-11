@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>{{ quiz.title }}</h3>
+        <span class="badge bg-danger fs-6">Time Remaining: <span id="quiz-timer" data-time="600">10:00</span></span>
+    </div>
+
+    <form id="quiz-form" action="{{ url_for('quiz.submit_quiz', quiz_id=quiz.id) }}" method="POST">
+        {% for q in quiz.questions %}
+        <div class="mb-4 bg-light p-3 rounded">
+            <h5><strong>Q{{ loop.index }}:</strong> {{ q.question_text }}</h5>
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="radio" name="q_{{ q.id }}" value="A" id="q_{{ q.id }}_a" required>
+                <label class="form-check-label" for="q_{{ q.id }}_a">A) {{ q.option_a }}</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="q_{{ q.id }}" value="B" id="q_{{ q.id }}_b">
+                <label class="form-check-label" for="q_{{ q.id }}_b">B) {{ q.option_b }}</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="q_{{ q.id }}" value="C" id="q_{{ q.id }}_c">
+                <label class="form-check-label" for="q_{{ q.id }}_c">C) {{ q.option_c }}</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="q_{{ q.id }}" value="D" id="q_{{ q.id }}_d">
+                <label class="form-check-label" for="q_{{ q.id }}_d">D) {{ q.option_d }}</label>
+            </div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success btn-lg">Submit Exam</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold mb-4">Welcome, {{ current_user.full_name }} 👋</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 stat-card">
+            <h6 class="text-muted">Enrolled Class</h6>
+            <h3>Class {{ current_user.class_level }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 stat-card">
+            <h6 class="text-muted">Total Tests Attempted</h6>
+            <h3>{{ total_quizzes }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 stat-card">
+            <h6 class="text-muted">Average Score</h6>
+            <h3>{{ avg_score }}%</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold border-bottom pb-2">Performance History</h5>
+            <canvas id="performanceChart" height="150"></canvas>
+        </div>
+    </div>
+    <div class="col-md-5 mb-4">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold border-bottom pb-2">Recent Quizzes</h5>
+            <ul class="list-group list-group-flush">
+                {% for r in results %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ r.quiz.title }}</strong><br>
+                        <small class="text-muted">{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                    <span class="badge bg-primary rounded-pill">{{ r.percentage }}%</span>
+                </li>
+                {% else %}
+                <p class="text-muted">No test records found.</p>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ctx = document.getElementById('performanceChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ score_labels | tojson }},
+        datasets: [{
+            label: 'Score Percentage (%)',
+            data: {{ score_data | tojson }},
+            borderColor: '#4f46e5',
+            fill: false,
+            tension: 0.1
+        }]
+    }
+});
+</script>
+{% endblock %}
